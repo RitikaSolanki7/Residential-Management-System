@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import M from 'materialize-css';
+import './signup.css';
 
 const Signup = () => {
     const navigate = useNavigate();
@@ -10,35 +10,28 @@ const Signup = () => {
 
     const PostData = () => {
         fetch('/Signup', {
-            method: "post", // Ensure the method is POST
+            method: "post",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                name: name,
-                password: password,
-                email: email
-            })
+            body: JSON.stringify({ name, password, email })
         })
         .then(res => res.json())
         .then(data => {
             if (data.error) {
-                M.toast({ html: data.error });
+                alert(data.error);
             } else {
-                M.toast({ html: data.message });
+                alert(data.message);
                 navigate('/signin');
             }
         })
-        .catch(error => {
-            console.log('Error:', error.message);
-            M.toast({ html: 'An error occurred. Please try again.' });
-        });
-    }
+        .catch(error => console.error(error));
+    };
 
     return (
-        <div className="mycard">
-            <div className="card auth-card input-field">
-                <h2>Societyy</h2>
+        <div className="background-container">
+            <div className="auth card">
+                <h2> Signup</h2>
                 <input
                     type="text"
                     placeholder="Name"
@@ -46,7 +39,7 @@ const Signup = () => {
                     onChange={(e) => setName(e.target.value)}
                 />
                 <input
-                    type="text"
+                    type="email"
                     placeholder="Email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -57,19 +50,15 @@ const Signup = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
-                <button
-                    className="btn waves-effect waves-light #64b5f6 blue darken-1"
-                    type="button"
-                    onClick={PostData}
-                >
+                <button onClick={PostData} className="btn">
                     Signup
                 </button>
                 <h6>
-                    <Link to="/Signin">Already have an account?</Link>
+                    <Link to="/signin">Already have an account?</Link>
                 </h6>
             </div>
         </div>
     );
-}
+};
 
 export default Signup;
